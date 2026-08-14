@@ -223,6 +223,12 @@ $e = fn($v) => htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8');
     <div class="card-body">
       <?php if ($fetchError): ?>
         <div class="alert bad"><?= $e($fetchError) ?></div>
+        <?php if (!empty($res['debug'])): ?>
+          <details style="margin-top:8px">
+            <summary>Debug info (click to expand)</summary>
+            <pre style="background:#f5f5f7;padding:12px;border-radius:6px;font-size:12px;overflow:auto;margin-top:8px"><?= $e($res['debug']) ?></pre>
+          </details>
+        <?php endif; ?>
       <?php endif; ?>
 
       <form method="post">
