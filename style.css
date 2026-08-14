@@ -1,0 +1,178 @@
+/* ── Reset & base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+html { font-size: 15px }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+header {
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 10px; color: #1d1d1f }
+.brand svg { color: #0071e3 }
+.brand-name { font-weight: 700; font-size: 16px }
+.brand-sub { font-size: 11px; color: #86868b; text-transform: uppercase; letter-spacing: .04em }
+
+/* ── Main ────────────────────────────────────────────────────── */
+main {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+/* ── Cards ────────────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.card-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-head h2 { font-size: 16px; font-weight: 700 }
+.card-body { padding: 20px }
+
+/* ── Forms ────────────────────────────────────────────────────── */
+label { display: block; margin-bottom: 14px }
+label span { display: block; font-weight: 600; font-size: 13px; margin-bottom: 5px; color: #1d1d1f }
+label small { font-weight: 400; color: #86868b }
+input[type="text"],
+input[type="url"],
+input[type="email"],
+input[type="number"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  transition: border-color .15s;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #0071e3;
+  box-shadow: 0 0 0 3px rgba(0,113,227,.12);
+}
+textarea { resize: vertical; line-height: 1.6 }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+@media (max-width: 600px) { .form-row { grid-template-columns: 1fr } }
+
+details summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: #0071e3;
+  font-weight: 600;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #0071e3;
+  color: #fff;
+  transition: background .15s;
+}
+.btn:hover { background: #0060c0 }
+.btn-outline {
+  background: transparent;
+  border: 1px solid #d2d2d7;
+  color: #1d1d1f;
+}
+.btn-outline:hover { background: #f5f5f7 }
+.btn-red { background: #d32f2f }
+.btn-red:hover { background: #b71c1c }
+.toggle-btn {
+  background: none;
+  border: 1px solid #d2d2d7;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #0071e3;
+  font-weight: 600;
+}
+.toggle-btn:hover { background: #f5f5f7 }
+
+/* ── Alerts ──────────────────────────────────────────────────── */
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 14px;
+  border-left: 4px solid;
+}
+.alert.ok   { background: #e8f5e9; border-color: #2e7d32; color: #1b5e20 }
+.alert.bad  { background: #fce4ec; border-color: #c62828; color: #b71c1c }
+.alert.warn { background: #fff8e1; border-color: #f9a825; color: #795404 }
+
+/* ── Pills / badges ──────────────────────────────────────────── */
+.pill, .status-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pill.ok, .status-pill.ok   { background: #e8f5e9; color: #2e7d32 }
+.pill.bad, .status-pill.bad { background: #fce4ec; color: #c62828 }
+
+/* ── Tables ──────────────────────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; font-size: 14px }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #f0f0f0 }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #86868b; font-weight: 600 }
+.mono { font-family: 'SF Mono', Monaco, 'Consolas', monospace; font-size: 13px }
+.more { text-align: center; color: #86868b; font-size: 13px; padding: 12px }
+.table-scroll { max-height: 420px; overflow-y: auto }
+
+/* ── Split layout ────────────────────────────────────────────── */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px }
+@media (max-width: 700px) { .split { grid-template-columns: 1fr } }
+.split h3 { font-size: 14px; margin-bottom: 10px; font-weight: 700 }
+
+/* ── Footer ──────────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: #86868b;
+  font-size: 12px;
+}
+
+/* ── Misc ────────────────────────────────────────────────────── */
+ol { padding-left: 20px; line-height: 1.8 }
+ol li { margin-bottom: 6px }
+code { background: #f5f5f7; padding: 2px 6px; border-radius: 4px; font-size: 13px }
+hr { border: none; border-top: 1px solid #e5e5e5 }

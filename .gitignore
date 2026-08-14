@@ -1,0 +1,6 @@
+# Config and logs (contain API token)
+data/
+
+# OS files
+.DS_Store
+Thumbs.db
