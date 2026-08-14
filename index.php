@@ -53,11 +53,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'fetch') {
         $res = indico_fetch_registrants($config['indico_url'], $config['api_token'], $eventId, $regFormId);
         if (!$res['ok']) {
             $fetchError = $res['error'];
+        } elseif (empty($res['registrants'])) {
+            $fetchError = 'API returned success but no registrants found. The event may have no registrations, or the response format is different.';
         } else {
             $registrants = $res['registrants'];
             $_SESSION['registrants'] = $registrants;
             $_SESSION['event_id']    = $eventId;
             $_SESSION['regform_id']  = $regFormId;
+            $message = ['type' => 'ok', 'text' => "Loaded {$res['total']} registrants via {$res['endpoint']}."];
         }
     }
 }
